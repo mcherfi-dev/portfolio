@@ -177,7 +177,7 @@
             <li><strong>Persistance par domaine</strong> : quatre bases PostgreSQL séparées pour les utilisateurs, le catalogue, les commandes et les avis, avec migrations Flyway. Redis pour le panier, Elasticsearch pour la recherche et MinIO pour les images.</li>
             <li><strong>Frontend Next.js 16 et React 19 avec rendu serveur</strong> : interfaces responsive, huit langues et sélections distinctes de la langue, du pays et de la devise. Assistant de navigation connecté au catalogue.</li>
             <li><strong>Gestion des identités et des droits</strong> : Keycloak, OpenID Connect et Auth.js ; validation des JWT et autorisations Spring Security côté backend. Journal privé des actions sur les comptes et protection du dernier administrateur actif.</li>
-            <li><strong>Cycle de commande et gestion du stock</strong> : checkout idempotent avec paiement simulé, contrôles de concurrence et journal de reprise des opérations de stock. Publication d’événements de commande vers RabbitMQ après validation en base.</li>
+            <li><strong>Commandes, stock et promotions</strong> : checkout idempotent avec paiement simulé, codes promotionnels, contrôles de concurrence et journal de reprise des opérations de stock. Publication d’événements de commande vers RabbitMQ après validation en base.</li>
             <li><strong>Validation automatisée</strong> : tests unitaires, d’intégration et E2E avec JUnit, Testcontainers, Vitest et Playwright. Pipelines GitLab pour compiler, tester, analyser avec SonarQube, construire les images Docker et les scanner avec Trivy.</li>
             <li><strong>Observabilité</strong> : traces OpenTelemetry dans Tempo, métriques Prometheus et logs Loki consultables dans Grafana. Infrastructure locale définie avec Docker Compose.</li>
           </ul>
@@ -200,7 +200,7 @@
           <div class="gallery" data-gallery="qwish">
             <div class="gallery-head">
               <p class="gallery-label">Captures</p>
-              <p class="gallery-count">19 captures</p>
+              <p class="gallery-count">20 captures</p>
             </div>
             <div class="gallery-track">
               <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/01-catalogue.jpg" data-title="Catalogue et recherche" data-desc="Catalogue de démonstration filtrable par catégorie, prix, état, avis, marque et disponibilité. Recherche et filtres indexés dans Elasticsearch.">
@@ -245,17 +245,20 @@
               <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/13-moderation-produits.jpg" data-title="Modération des produits" data-desc="Recherche et filtrage administratif par statut, consultation du stock et accès aux actions de modération du catalogue.">
                 <img src="assets/img/qwish/v4/thumbs/13-moderation-produits.jpg" width="1280" height="443" alt="Qwish, Modération des produits" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/14-pipeline-backend.jpg" data-title="Pipeline GitLab du backend" data-desc="Pipeline validée le 6 novembre 2026 : compilation, 1 147 cas de test rapportés, intégration, SonarQube et construction des six images backend.">
-                <img src="assets/img/qwish/v4/thumbs/14-pipeline-backend.jpg" width="1448" height="198" alt="Qwish, Pipeline GitLab du backend" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/20-gestion-promotions.jpg" data-title="Gestion des codes promotionnels" data-desc="Formulaire administratif de création d’un code promotionnel : type et montant de remise, plafonds d’utilisation, minimum de commande et période de validité exprimée en UTC.">
+                <img src="assets/img/qwish/v5/thumbs/20-gestion-promotions.jpg" width="600" height="599" alt="Qwish, Gestion des codes promotionnels" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/15-pipeline-frontend.jpg" data-title="Pipeline GitLab du frontend" data-desc="Pipeline validée le 6 novembre 2026 : lint, 1 443 cas de test rapportés par GitLab, build Next.js, analyse SonarQube et image Docker.">
-                <img src="assets/img/qwish/v4/thumbs/15-pipeline-frontend.jpg" width="1150" height="242" alt="Qwish, Pipeline GitLab du frontend" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/14-pipeline-backend.jpg" data-title="Pipeline GitLab du backend" data-desc="Pipeline vérifiée le 11 novembre 2026 : 1 161 cas rapportés par GitLab, compilation, intégration, SonarQube et construction des six images backend.">
+                <img src="assets/img/qwish/v5/thumbs/14-pipeline-backend.jpg" width="1488" height="198" alt="Qwish, Pipeline GitLab du backend" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/16-qualite-backend.jpg" data-title="Qualité du backend" data-desc="Analyse du 6 novembre 2026 : Quality Gate validée et couverture de 95,6 % sur le nouveau code de la période analysée.">
-                <img src="assets/img/qwish/v4/thumbs/16-qualite-backend.jpg" width="1153" height="578" alt="Qwish, Qualité du backend" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/15-pipeline-frontend.jpg" data-title="Pipeline GitLab du frontend" data-desc="Pipeline vérifiée le 11 novembre 2026 : 1 474 cas rapportés par GitLab, lint, build Next.js, SonarQube et image Docker.">
+                <img src="assets/img/qwish/v5/thumbs/15-pipeline-frontend.jpg" width="1190" height="242" alt="Qwish, Pipeline GitLab du frontend" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/17-qualite-frontend.jpg" data-title="Qualité du frontend" data-desc="Analyse du 6 novembre 2026 : Quality Gate validée et couverture de 89,5 % sur le nouveau code de la période analysée.">
-                <img src="assets/img/qwish/v4/thumbs/17-qualite-frontend.jpg" width="1153" height="578" alt="Qwish, Qualité du frontend" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/16-qualite-backend.jpg" data-title="Qualité du backend" data-desc="Analyse du 7 novembre 2026 : Quality Gate validée et couverture de 95,3 % sur le nouveau code de la période analysée.">
+                <img src="assets/img/qwish/v5/thumbs/16-qualite-backend.jpg" width="1153" height="578" alt="Qwish, Qualité du backend" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/17-qualite-frontend.jpg" data-title="Qualité du frontend" data-desc="Analyse du 11 novembre 2026 : Quality Gate validée et couverture de 89,2 % sur le nouveau code de la période analysée.">
+                <img src="assets/img/qwish/v5/thumbs/17-qualite-frontend.jpg" width="1153" height="578" alt="Qwish, Qualité du frontend" loading="lazy" decoding="async">
               </button>
               <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/18-preferences-confidentialite.jpg" data-title="Préférences de confidentialité" data-desc="Choix des cookies et de la personnalisation facultative : fonctions nécessaires expliquées, refus, acceptation et enregistrement des préférences.">
                 <img src="assets/img/qwish/v4/thumbs/18-preferences-confidentialite.jpg" width="1440" height="1000" alt="Qwish, Préférences de confidentialité" loading="lazy" decoding="async">
