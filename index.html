@@ -169,17 +169,17 @@
           </div>
           <p class="project-context">
             Marketplace multivendeur en <strong>architecture microservices</strong> : cinq services métier Spring Boot et une API Gateway, soit six applications backend.
-            Le frontend Next.js et React propose les parcours d’achat ainsi que les espaces vendeur et administrateur.
+            Les clients recherchent et comparent les produits avant de commander ; les vendeurs gèrent leurs offres et l’administration supervise le catalogue et les comptes.
           </p>
           <p class="scope-label">Réalisations</p>
           <ul class="scope">
-            <li><strong>Backend Java 21 et Spring Boot 4</strong> : services utilisateurs, catalogue, panier, commandes et avis. Spring Cloud Gateway assure le routage, la limitation du débit et les circuit breakers.</li>
-            <li><strong>Persistance par domaine</strong> : quatre bases PostgreSQL séparées pour les utilisateurs, le catalogue, les commandes et les avis, avec migrations Flyway. Redis pour le panier, Elasticsearch pour la recherche et MinIO pour les images.</li>
-            <li><strong>Frontend Next.js 16 et React 19 avec rendu serveur</strong> : interfaces responsive, huit langues et sélections distinctes de la langue, du pays et de la devise. Assistant de navigation connecté au catalogue.</li>
-            <li><strong>Gestion des identités et des droits</strong> : Keycloak, OpenID Connect et Auth.js ; validation des JWT et autorisations Spring Security côté backend. Journal privé des actions sur les comptes et protection du dernier administrateur actif.</li>
-            <li><strong>Commandes, stock et promotions</strong> : checkout idempotent avec paiement simulé, codes promotionnels, contrôles de concurrence et journal de reprise des opérations de stock. Publication d’événements de commande vers RabbitMQ après validation en base.</li>
-            <li><strong>Validation automatisée</strong> : tests unitaires, d’intégration et E2E avec JUnit, Testcontainers, Vitest et Playwright. Pipelines GitLab pour compiler, tester, analyser avec SonarQube, construire les images Docker et les scanner avec Trivy.</li>
-            <li><strong>Observabilité</strong> : traces OpenTelemetry dans Tempo, métriques Prometheus et logs Loki consultables dans Grafana. Infrastructure locale définie avec Docker Compose.</li>
+            <li><strong>Backend Java 21 et Spring Boot 4</strong> : services utilisateurs, catalogue, panier, commandes et avis. Spring Cloud Gateway gère le routage, la limitation du débit et les circuit breakers.</li>
+            <li><strong>Données et stockage</strong> : quatre bases PostgreSQL par domaine, avec migrations Flyway. Redis pour le panier, Elasticsearch pour la recherche et MinIO pour les images.</li>
+            <li><strong>Application web Next.js 16 et React 19</strong> : rendu serveur, affichage adapté aux mobiles et huit langues. Sélections distinctes de la langue, du pays et de la devise, avec un assistant de recherche dans le catalogue.</li>
+            <li><strong>Authentification et administration</strong> : connexion avec Keycloak, OpenID Connect et Auth.js ; validation des JWT et autorisations Spring Security. Journal des modifications de comptes et protection du dernier administrateur actif.</li>
+            <li><strong>Commandes et promotions</strong> : codes promotionnels, paiement simulé, checkout idempotent et journal de reprise du stock. Événements de commande publiés dans RabbitMQ après validation en base.</li>
+            <li><strong>Tests et intégration continue</strong> : JUnit et Testcontainers pour le backend, Vitest et Playwright pour le frontend et les parcours E2E. Pipelines GitLab avec SonarQube, construction des images Docker et scans Trivy.</li>
+            <li><strong>Supervision</strong> : traces OpenTelemetry dans Tempo, métriques Prometheus et logs Loki dans Grafana. Infrastructure locale définie avec Docker Compose.</li>
           </ul>
           <div class="stack">
             <span class="chip">Java 21</span>
@@ -203,50 +203,50 @@
               <p class="gallery-count">20 captures</p>
             </div>
             <div class="gallery-track">
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/01-catalogue.jpg" data-title="Catalogue et recherche" data-desc="Catalogue de démonstration filtrable par catégorie, prix, état, avis, marque et disponibilité. Recherche et filtres indexés dans Elasticsearch.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/01-catalogue.jpg" data-title="Catalogue et recherche" data-desc="Recherche et filtres par catégorie, prix, état, avis, marque et disponibilité, avec indexation Elasticsearch.">
                 <img src="assets/img/qwish/v4/thumbs/01-catalogue.jpg" width="1600" height="1040" alt="Qwish, Catalogue et recherche" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/02-fiche-produit.jpg" data-title="Fiche produit" data-desc="Visuel, description, prix en euros, stock et vendeur. Accès au panier, aux favoris et aux alertes de prix depuis la fiche produit.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/02-fiche-produit.jpg" data-title="Fiche produit" data-desc="Photo, description, prix, stock et vendeur, avec ajout au panier, favoris et suivi du prix.">
                 <img src="assets/img/qwish/v4/thumbs/02-fiche-produit.jpg" width="1120" height="664" alt="Qwish, Fiche produit" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/03-comparateur.jpg" data-title="Comparateur de produits" data-desc="Comparaison de deux références du catalogue : prix, marque, état, note et disponibilité.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/03-comparateur.jpg" data-title="Comparateur de produits" data-desc="Deux produits comparés sur une même page : prix, marque, état, note et stock.">
                 <img src="assets/img/qwish/v4/thumbs/03-comparateur.jpg" width="1280" height="1020" alt="Qwish, Comparateur de produits" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/04-panier.jpg" data-title="Panier et récapitulatif" data-desc="Gestion des quantités et récapitulatif avant commande, sur deux produits de démonstration.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/04-panier.jpg" data-title="Panier et récapitulatif" data-desc="Modification des quantités et récapitulatif du montant avant de passer commande.">
                 <img src="assets/img/qwish/v4/thumbs/04-panier.jpg" width="1024" height="376" alt="Qwish, Panier et récapitulatif" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/05-navigation-mobile.jpg" data-title="Navigation sur mobile" data-desc="Navigation, catalogue et sélections de produits adaptés aux écrans mobiles.">
-                <img src="assets/img/qwish/v4/thumbs/05-navigation-mobile.jpg" width="430" height="932" alt="Qwish, Navigation sur mobile" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v6/05-navigation-mobile.jpg" data-title="Catalogue sur mobile" data-desc="Catalogue sur mobile : images, prix, disponibilité et accès au comparateur dans une grille de produits.">
+                <img src="assets/img/qwish/v6/thumbs/05-navigation-mobile.jpg" width="390" height="844" alt="Qwish, Catalogue sur mobile" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/06-mode-sombre.jpg" data-title="Mode sombre" data-desc="Fiche produit en thème sombre : informations du catalogue, stock et contrôles d’achat. Le choix du thème est mémorisé.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/06-mode-sombre.jpg" data-title="Mode sombre" data-desc="Fiche produit en mode sombre, avec les informations de disponibilité et les commandes d’achat.">
                 <img src="assets/img/qwish/v4/thumbs/06-mode-sombre.jpg" width="1120" height="632" alt="Qwish, Mode sombre" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/07-interface-anglaise.jpg" data-title="Interface anglaise et devise" data-desc="Interface en anglais, Royaume-Uni sélectionné et prix converti en livres sterling. La langue, le pays et la devise disposent de sélections distinctes.">
-                <img src="assets/img/qwish/v4/thumbs/07-interface-anglaise.jpg" width="1600" height="900" alt="Qwish, Interface anglaise et devise" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v6/07-interface-anglaise.jpg" data-title="Interface anglaise et devise" data-desc="Fiche produit en anglais, Royaume-Uni sélectionné et prix affiché en livres sterling. La langue, le pays et la devise se règlent séparément.">
+                <img src="assets/img/qwish/v6/thumbs/07-interface-anglaise.jpg" width="1600" height="730" alt="Qwish, Interface anglaise et devise" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/08-assistant-catalogue.jpg" data-title="Assistant de recherche" data-desc="Assistant conversationnel de navigation : recherche dans le catalogue réel de la démonstration, prix, disponibilité et liens vers les produits.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/08-assistant-catalogue.jpg" data-title="Assistant de recherche" data-desc="Recherche d’une marque depuis l’assistant, avec images, prix, disponibilité et liens vers les produits du catalogue.">
                 <img src="assets/img/qwish/v4/thumbs/08-assistant-catalogue.jpg" width="1440" height="960" alt="Qwish, Assistant de recherche" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/09-assistant-mobile.jpg" data-title="Assistant sur mobile" data-desc="Recherche de produits et conversation dans une interface adaptée au mobile, avec images, prix et accès aux résultats.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/09-assistant-mobile.jpg" data-title="Assistant sur mobile" data-desc="La même recherche depuis un téléphone, avec les résultats et leurs liens dans la conversation.">
                 <img src="assets/img/qwish/v4/thumbs/09-assistant-mobile.jpg" width="390" height="844" alt="Qwish, Assistant sur mobile" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/10-catalogue-vendeur.jpg" data-title="Gestion du catalogue vendeur" data-desc="Espace vendeur : produits de démonstration, références, prix, stocks, statuts et accès aux actions de gestion.">
-                <img src="assets/img/qwish/v4/thumbs/10-catalogue-vendeur.jpg" width="1280" height="923" alt="Qwish, Gestion du catalogue vendeur" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v6/10-catalogue-vendeur.jpg" data-title="Gestion du catalogue vendeur" data-desc="Catalogue vendeur en anglais : références, prix, stocks, statuts et actions de gestion des offres.">
+                <img src="assets/img/qwish/v6/thumbs/10-catalogue-vendeur.jpg" width="1024" height="578" alt="Qwish, Gestion du catalogue vendeur" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/19-boutique-vendeur.jpg" data-title="Boutique publique du vendeur" data-desc="Vitrine en anglais d’une boutique de démonstration : nom commercial, offres actives et catalogue du vendeur avec prix et disponibilités.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/19-boutique-vendeur.jpg" data-title="Boutique publique du vendeur" data-desc="Boutique publique d’un vendeur : nom commercial, offres actives et catalogue. Interface anglaise avec prix en euros.">
                 <img src="assets/img/qwish/v4/thumbs/19-boutique-vendeur.jpg" width="1280" height="990" alt="Qwish, Boutique publique du vendeur" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/11-tableau-de-bord-admin.jpg" data-title="Tableau de bord administrateur" data-desc="Synthèse des comptes, catégories, produits et commandes, avec accès aux commandes par statut. Compteurs issus des données de démonstration.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/11-tableau-de-bord-admin.jpg" data-title="Tableau de bord administrateur" data-desc="Vue d’ensemble des comptes, catégories, produits et commandes, puis accès aux commandes par statut. Compteurs issus des données de démonstration.">
                 <img src="assets/img/qwish/v4/thumbs/11-tableau-de-bord-admin.jpg" width="1024" height="349" alt="Qwish, Tableau de bord administrateur" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/12-administration-categories.jpg" data-title="Administration des catégories" data-desc="Gestion de la hiérarchie des catégories et sous-catégories du catalogue de démonstration.">
-                <img src="assets/img/qwish/v4/thumbs/12-administration-categories.jpg" width="1280" height="983" alt="Qwish, Administration des catégories" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v6/12-administration-categories.jpg" data-title="Administration des catégories" data-desc="Gestion des catégories et sous-catégories, avec création, modification et suppression. Interface en anglais.">
+                <img src="assets/img/qwish/v6/thumbs/12-administration-categories.jpg" width="1280" height="983" alt="Qwish, Administration des catégories" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/13-moderation-produits.jpg" data-title="Modération des produits" data-desc="Recherche et filtrage administratif par statut, consultation du stock et accès aux actions de modération du catalogue.">
-                <img src="assets/img/qwish/v4/thumbs/13-moderation-produits.jpg" width="1280" height="443" alt="Qwish, Modération des produits" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v6/13-moderation-produits.jpg" data-title="Modération des produits" data-desc="Recherche par nom et filtrage par statut, avec consultation du stock et actions de suspension ou de suppression. Interface en anglais.">
+                <img src="assets/img/qwish/v6/thumbs/13-moderation-produits.jpg" width="1280" height="443" alt="Qwish, Modération des produits" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/20-gestion-promotions.jpg" data-title="Gestion des codes promotionnels" data-desc="Formulaire administratif de création d’un code promotionnel : type et montant de remise, plafonds d’utilisation, minimum de commande et période de validité exprimée en UTC.">
-                <img src="assets/img/qwish/v5/thumbs/20-gestion-promotions.jpg" width="600" height="599" alt="Qwish, Gestion des codes promotionnels" loading="lazy" decoding="async">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v6/20-gestion-promotions.jpg" data-title="Gestion des codes promotionnels" data-desc="Préparation d’un code de réduction de 15 %, avec minimum de commande, plafonds d’utilisation et dates en UTC. Exemple de saisie, sans création du code en base.">
+                <img src="assets/img/qwish/v6/thumbs/20-gestion-promotions.jpg" width="600" height="599" alt="Qwish, Gestion des codes promotionnels" loading="lazy" decoding="async">
               </button>
               <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/14-pipeline-backend.jpg" data-title="Pipeline GitLab du backend" data-desc="Pipeline vérifiée le 11 novembre 2026 : 1 161 cas rapportés par GitLab, compilation, intégration, SonarQube et construction des six images backend.">
                 <img src="assets/img/qwish/v5/thumbs/14-pipeline-backend.jpg" width="1488" height="198" alt="Qwish, Pipeline GitLab du backend" loading="lazy" decoding="async">
@@ -260,7 +260,7 @@
               <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v5/17-qualite-frontend.jpg" data-title="Qualité du frontend" data-desc="Analyse du 11 novembre 2026 : Quality Gate validée et couverture de 89,2 % sur le nouveau code de la période analysée.">
                 <img src="assets/img/qwish/v5/thumbs/17-qualite-frontend.jpg" width="1153" height="578" alt="Qwish, Qualité du frontend" loading="lazy" decoding="async">
               </button>
-              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/18-preferences-confidentialite.jpg" data-title="Préférences de confidentialité" data-desc="Choix des cookies et de la personnalisation facultative : fonctions nécessaires expliquées, refus, acceptation et enregistrement des préférences.">
+              <button class="gallery-thumb" type="button" data-full="assets/img/qwish/v4/18-preferences-confidentialite.jpg" data-title="Préférences de confidentialité" data-desc="Réglages de confidentialité : refuser, accepter ou choisir la personnalisation facultative, avec accès à la politique des cookies.">
                 <img src="assets/img/qwish/v4/thumbs/18-preferences-confidentialite.jpg" width="1440" height="1000" alt="Qwish, Préférences de confidentialité" loading="lazy" decoding="async">
               </button>
             </div>
