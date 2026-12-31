@@ -40,9 +40,10 @@
 }
 
 .kicker {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--dim);
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 15px;
+  color: #b7c5d9;
   letter-spacing: 0.01em;
   margin-bottom: 22px;
   display: inline-flex;
@@ -50,6 +51,7 @@
   gap: 9px;
 }
 .kicker .live-dot {
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -121,20 +123,35 @@
   animation: fade 0.8s var(--ease) 0.55s forwards, lift 0.8s var(--ease) 0.55s forwards;
   padding: clamp(20px, 2.4vw, 34px);
   min-width: 0;
+  container-type: inline-size;
+}
+.identity { display: flex; gap: 16px; align-items: center; }
+.identity > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #152b48;
+  border: 1px solid var(--accent-soft);
+  color: var(--accent-hi);
+  font: 600 21px var(--display);
 }
 .panel h2 {
-  font: 600 clamp(26px, 2.3vw, 34px)/1.2 var(--display);
+  font: 600 clamp(20px, 8.4cqi, 29px)/1.2 var(--display);
   letter-spacing: -0.035em;
-  margin-bottom: 10px;
 }
-.panel p { color: var(--dim); font-size: 15px; line-height: 1.55; }
-.panel address {
-  display: grid;
-  padding-top: 16px;
-  margin-top: 22px;
-  border-top: 1px solid var(--line-2);
-  font-style: normal;
+.panel p { color: #a7b5c9; font-size: 15px; line-height: 1.55; }
+.identity p { margin-top: 3px; font-size: 14px; }
+.degree {
+  margin: 26px 0 16px;
+  padding: 21px 0;
+  border-block: 1px solid var(--line-2);
 }
+.degree p:first-child { color: var(--accent-hi); font-weight: 600; }
+.degree p:nth-child(2) { color: var(--text); font-weight: 500; margin: 3px 0; }
+.panel address { display: grid; font-style: normal; }
 .panel a {
   display: flex;
   align-items: center;
@@ -154,6 +171,10 @@
   stroke-linejoin: round;
 }
 
+@container (max-width: 295px) {
+  .identity { gap: 12px; }
+  .identity > span { width: 44px; height: 44px; font-size: 17px; }
+}
 .ticker {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -190,6 +211,10 @@
 }
 @media (max-width: 640px) {
   .hero { padding: 108px 0 60px; }
+  .kicker { font-size: 14px; line-height: 1.55; text-wrap: balance; }
+  .identity { gap: 12px; }
+  .identity > span { width: 44px; height: 44px; font-size: 17px; }
+  .panel a { font-size: 14px; gap: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-title .l > span,
