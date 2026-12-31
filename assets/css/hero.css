@@ -152,7 +152,7 @@
 .degree p:first-child { color: var(--accent-hi); font-weight: 600; }
 .degree p:nth-child(2) { color: var(--text); font-weight: 500; margin: 3px 0; }
 .panel address { display: grid; font-style: normal; }
-.panel a {
+.panel address a {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -160,8 +160,8 @@
   font-size: 15px;
   overflow-wrap: anywhere;
 }
-.panel a:hover, .panel a:focus-visible { color: var(--accent-hi); }
-.panel svg {
+.panel address a:hover, .panel address a:focus-visible { color: var(--accent-hi); }
+.panel address svg {
   flex: none;
   width: 18px;
   height: 18px;
@@ -171,6 +171,15 @@
   stroke-linejoin: round;
 }
 
+.cv-actions {
+  display: grid;
+  grid-template-columns: 1fr 46px;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cv-actions .btn { justify-content: center; padding: 12px 8px; }
+.cv-actions svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.hero-sub { text-wrap: pretty; }
 @container (max-width: 295px) {
   .identity { gap: 12px; }
   .identity > span { width: 44px; height: 44px; font-size: 17px; }
@@ -211,10 +220,12 @@
 }
 @media (max-width: 640px) {
   .hero { padding: 108px 0 60px; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .btn { padding-inline: 14px; font-size: 13px; }
   .kicker { font-size: 14px; line-height: 1.55; text-wrap: balance; }
   .identity { gap: 12px; }
   .identity > span { width: 44px; height: 44px; font-size: 17px; }
-  .panel a { font-size: 14px; gap: 9px; }
+  .panel address a { font-size: 14px; gap: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-title .l > span,

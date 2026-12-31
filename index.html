@@ -62,9 +62,11 @@
           <span class="l"><span class="accent">full stack.</span></span>
         </h1>
         <p class="hero-sub">
-          Étudiant en Master 2 Informatique, je recherche un <strong>stage de 6 mois</strong> en développement logiciel full stack.
-          J’ai conçu et développé plusieurs applications, du backend au frontend, dont une marketplace
-          multivendeur et une plateforme de jeux de société en ligne.
+          Étudiant en Master 2 Informatique, je recherche un <strong>stage de 6 mois à partir d’avril 2027</strong> en développement logiciel full stack.
+          J’ai travaillé en équipe sur plusieurs applications web. Lors de la phase de conception, j’ai participé à l’analyse des besoins,
+          à la rédaction des spécifications fonctionnelles et techniques et aux choix d’architecture.
+          J’ai ensuite contribué au développement des API et des interfaces web, puis à l’automatisation des tests
+          et à leur exécution dans les pipelines d’intégration continue.
         </p>
         <div class="hero-actions">
           <a href="#work" class="btn btn-primary" data-magnetic>
@@ -92,6 +94,14 @@
           <a href="mailto:mohamed_cherfi@outlook.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>mohamed_cherfi@outlook.fr</a>
           <a href="tel:+33783102897"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2-2-5Z"/></svg>+33 7 83 10 28 97</a>
         </address>
+        <div class="cv-actions">
+          <a class="btn btn-primary" href="assets/CV_Mohamed_CHERFI.pdf" target="_blank" rel="noopener">Consulter mon CV
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="assets/CV_Mohamed_CHERFI.pdf" download aria-label="Télécharger mon CV au format PDF" title="Télécharger le CV (PDF)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          </a>
+        </div>
       </aside>
     </div>
   </div>
@@ -123,8 +133,8 @@
       </div>
       <div class="about-facts reveal">
         <div class="fact">
-          <p class="fact-label">Aujourd'hui</p>
-          <p class="fact-value">Master 2 · Génie de l'Informatique Logicielle</p>
+          <p class="fact-label">Aujourd’hui</p>
+          <p class="fact-value">Master 2 · Génie de l’Informatique Logicielle</p>
           <p class="fact-detail">UFR Sciences et Techniques, Rouen</p>
         </div>
         <div class="fact">
@@ -150,7 +160,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Projets</p>
-      <h2 class="sec-title">Du commerce en ligne aux jeux multijoueurs</h2>
+      <h2 class="sec-title">Projets personnels et universitaires</h2>
     </div>
 
     <article class="project reveal" id="qwish">
@@ -168,18 +178,18 @@
             <p class="project-period">Depuis avril 2026<br><strong>En cours de développement</strong></p>
           </div>
           <p class="project-context">
-            Je développe une place de marché qui réunit plusieurs vendeurs.
-            Les clients comparent les offres, suivent les prix et passent commande.
+            Qwish est une place de marché en ligne où plusieurs vendeurs proposent leurs produits.
+            Les clients peuvent comparer des produits, recevoir une alerte en cas de baisse de prix et suivre leurs commandes.
             Chaque vendeur dispose d’un espace pour gérer son catalogue, ses stocks et ses ventes.
           </p>
           <p class="scope-label">Réalisations</p>
           <ul class="scope">
-            <li><strong>Architecture.</strong> Cinq microservices Java 21 et Spring Boot 4 gèrent les utilisateurs, le catalogue, le panier, les commandes et les avis. Spring Cloud Gateway répartit les requêtes entre les services et limite leur fréquence.</li>
-            <li><strong>Stockage et recherche.</strong> Quatre bases PostgreSQL distinctes stockent les données des utilisateurs, du catalogue, des commandes et des avis. Flyway gère les migrations. Le panier est stocké dans Redis, les images dans MinIO et la recherche s’appuie sur Elasticsearch.</li>
-            <li><strong>Interface.</strong> L’application Next.js 16 et React 19 propose un rendu côté serveur et une interface adaptée aux mobiles et traduite en huit langues. Les clients peuvent choisir séparément leur langue, leur pays et leur devise.</li>
+            <li><strong>Architecture.</strong> Cinq microservices Java 21 et Spring Boot 4 gèrent les utilisateurs, le catalogue, le panier, les commandes et les avis. Spring Cloud Gateway dirige chaque requête vers le service concerné et limite le nombre de requêtes par adresse IP et par utilisateur.</li>
+            <li><strong>Stockage et recherche.</strong> Les services utilisateurs, catalogue, commandes et avis disposent chacun d’une base PostgreSQL. Flyway gère les migrations. Le panier est stocké dans Redis, les images dans MinIO et la recherche s’appuie sur Elasticsearch.</li>
+            <li><strong>Interface.</strong> L’application utilise le rendu côté serveur de Next.js 16 avec React 19. L’interface s’adapte aux mobiles et propose huit langues. Les clients peuvent choisir séparément leur langue, leur pays et leur devise.</li>
             <li><strong>Accès et administration.</strong> Keycloak et Auth.js assurent la connexion via OpenID Connect. Spring Security vérifie les droits d’accès. Les administrateurs peuvent consulter l’historique des modifications apportées aux comptes.</li>
-            <li><strong>Commandes.</strong> Si la connexion se coupe, le client peut relancer la validation sans créer de seconde commande. Un journal permet de reprendre les opérations de stock interrompues. Le service publie les événements de commande via RabbitMQ après validation en base. Le paiement est simulé.</li>
-            <li><strong>Tests.</strong> JUnit et Testcontainers couvrent les services Java, Vitest les composants web et Playwright les parcours utilisateurs. Les pipelines GitLab CI analysent le code avec SonarQube et les images Docker avec Trivy.</li>
+            <li><strong>Commandes.</strong> Si la connexion se coupe, le client peut relancer la validation sans créer de doublon. Un journal permet de reprendre les opérations de stock interrompues. Une fois la commande enregistrée en base, le service publie un événement dans RabbitMQ. Le paiement est simulé.</li>
+            <li><strong>Tests.</strong> JUnit et Testcontainers couvrent les services Java, Vitest les composants web et Playwright les parcours utilisateurs. GitLab CI exécute les tests unitaires et d’intégration, puis lance l’analyse du code avec SonarQube et la vérification des images Docker avec Trivy.</li>
             <li><strong>Supervision.</strong> Grafana permet de suivre une requête d’un service à l’autre grâce aux traces OpenTelemetry dans Tempo, puis de consulter les métriques Prometheus et les journaux Loki.</li>
           </ul>
           <div class="stack">
@@ -280,7 +290,7 @@
           <div class="project-head">
             <div>
               <h3 class="project-title">OllMark</h3>
-              <p class="project-role">Développeur full stack · Projet annuel Master 2</p>
+              <p class="project-role">Développeur full stack · Projet annuel de Master 2</p>
             </div>
             <p class="project-period">Sept. 2025 – Mars 2026</p>
           </div>
@@ -291,10 +301,11 @@
           </p>
           <p class="scope-label">Réalisations</p>
           <ul class="scope">
-            <li>En équipe, j’ai participé à l’analyse des besoins, aux choix d’architecture et à la rédaction des spécifications techniques.</li>
-            <li>J’ai développé des <strong>plugins Penpot en Angular</strong> et des <strong>microservices Spring Boot</strong> pour intégrer aux maquettes les données issues de l’API d’Ollca.</li>
-            <li>J’ai contribué à la conception d’un moteur de modèles configurables avec JSONPath et à l’intégration d’un assistant basé sur Spring AI. Les utilisateurs peuvent prévisualiser les modifications proposées avant de les appliquer.</li>
-            <li>J’ai participé à l’adaptation des visuels aux formats d’Instagram et de Facebook pour leur publication via les API de Meta.</li>
+            <li>J’ai participé à l’analyse des besoins et à la rédaction des spécifications. Avec l’équipe, j’ai ensuite étudié comment répartir les fonctionnalités entre les plugins et les microservices.</li>
+            <li>J’ai contribué au développement de <strong>plugins Penpot en Angular</strong> et de <strong>microservices Spring Boot</strong>. Ces services récupèrent les données de l’API d’Ollca et les transmettent aux plugins via une API REST.</li>
+            <li>J’ai participé à la conception du moteur de génération de visuels. Des expressions JSONPath indiquent quelles données insérer dans chaque modèle.</li>
+            <li>J’ai contribué à l’intégration d’un assistant basé sur Spring AI qui propose des modifications graphiques avec un aperçu avant validation.</li>
+            <li>J’ai également participé à l’export des visuels vers Instagram et Facebook via les API de Meta, avec adaptation du format à chaque réseau.</li>
           </ul>
           <div class="stack">
             <span class="chip">Java</span>
@@ -367,7 +378,7 @@
           <div class="project-head">
             <div>
               <h3 class="project-title">AGORA</h3>
-              <p class="project-role">Développeur · Équipe plateforme · Projet annuel Master 1</p>
+              <p class="project-role">Développeur · Équipe plateforme · Projet annuel de Master 1</p>
             </div>
             <p class="project-period">Oct. 2023 – Juin 2024</p>
           </div>
@@ -377,9 +388,9 @@
           </p>
           <p class="scope-label">Réalisations</p>
           <ul class="scope">
-            <li>Participation à la rédaction des spécifications, du dossier d’architecture et du cahier de tests, ainsi qu’à l’analyse des risques.</li>
-            <li>Développement de la navigation, du catalogue de jeux et des salles d’attente pour rejoindre des amis ou trouver d’autres joueurs.</li>
-            <li>Mise en place de l’authentification et d’un espace d’administration pour gérer les comptes et les jeux.</li>
+            <li>Avec l’équipe, j’ai analysé les risques et participé à la rédaction des spécifications, du dossier d’architecture et du cahier de tests.</li>
+            <li>J’ai contribué au développement de la navigation et du catalogue, puis à la création de salles d’attente pour inviter des amis ou rejoindre d’autres joueurs.</li>
+            <li>J’ai participé à la mise en place de l’authentification et de l’espace d’administration des comptes et des jeux.</li>
           </ul>
           <div class="stack">
             <span class="chip">PHP</span>
@@ -410,14 +421,14 @@
             <p class="project-period">Sept. 2025 – Janv. 2026</p>
           </div>
           <p class="project-context">
-            Pour jouer au morpion ou au Puissance 4, un joueur crée une salle et partage un lien ou un code avec ses amis.
-            Chacun peut rejoindre la partie sans créer de compte et suivre les coups en temps réel.
+            Un joueur crée une salle de morpion ou de Puissance 4 et invite ses amis par lien ou par code.
+            Les joueurs peuvent protéger la salle par mot de passe et rejoindre la partie sans créer de compte.
           </p>
           <p class="scope-label">Réalisations</p>
           <ul class="scope">
-            <li>Développement du backend en <strong>C# et ASP.NET Core (.NET 9)</strong>, organisé en trois couches pour les règles métier, les accès aux données et l’API.</li>
-            <li>Synchronisation des salles d’attente et des coups joués avec <strong>SignalR</strong>. Les joueurs peuvent protéger leur salle par mot de passe.</li>
-            <li>Implémentation des règles des deux jeux, de la gestion des tours, de l’historique des coups et du classement par jeu.</li>
+            <li>Le backend en <strong>C# et ASP.NET Core (.NET 9)</strong> sépare les règles métier, l’accès aux données et l’API en trois couches.</li>
+            <li>Grâce à <strong>SignalR</strong>, chaque joueur voit les arrivées dans la salle d’attente et les coups de son adversaire en temps réel.</li>
+            <li>La plateforme vérifie à qui vient le tour, conserve l’historique des coups et calcule un classement pour chaque jeu.</li>
           </ul>
           <div class="stack">
             <span class="chip">C#</span>
@@ -530,7 +541,7 @@
   <div class="wrap">
     <p class="eyebrow reveal">Contact</p>
     <h2 class="contact-title reveal">Échanger au sujet d’un stage</h2>
-    <p class="contact-text reveal">Je suis disponible à partir d’avril 2027 pour un stage de six mois en développement full stack.</p>
+    <p class="contact-text reveal">Pour discuter d’une offre de stage ou de mes projets, vous pouvez me joindre par e-mail ou par téléphone.</p>
     <div class="contact-links reveal">
       <a href="assets/CV_Mohamed_CHERFI.pdf" class="btn btn-primary" data-magnetic download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
