@@ -2,7 +2,7 @@
 @import url('base.css');
 @import url('components.css');
 @import url('nav.css');
-@import url('hero.css');
+@import url('hero.css?v=2');
 @import url('about.css');
 @import url('projects.css');
 @import url('gallery.css');
