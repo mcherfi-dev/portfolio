@@ -1,7 +1,7 @@
 # Portfolio
 
 Étudiant en Master 2 Génie de l'Informatique Logicielle à Rouen. 
-Je cherche un stage de 6 mois en développement full stack.
+Je cherche un stage de six mois en développement full stack à partir d’avril 2027.
 
 **Site** : https://mohamedcherfi.vercel.app
 
@@ -13,7 +13,7 @@ Je cherche un stage de 6 mois en développement full stack.
 
 Quatre projets présentés en détail, avec captures d'écran :
 
-- **Qwish** · Marketplace multivendeur conçue et développée seul, d’avril à novembre 2026.
+- **Qwish** · Marketplace multivendeur conçue et développée seul, depuis avril 2026.
   Projet personnel en cours de développement : microservices, interfaces client/vendeur/admin,
   cinq services métier Spring Boot et une Gateway, frontend Next.js/React, tests automatisés
   et chaîne de validation GitLab. La galerie comprend 20 captures revues individuellement le 11 novembre 2026,
